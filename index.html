@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partecipazione Stefano & Noemi</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+/* --- RESET --- */
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { scroll-behavior: smooth; }
+
+/* --- HERO --- */
+.hero {
+  background: url('image/mani1.jpg') center/cover no-repeat;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hero .overlay {
+  background: rgba(255,255,255,0.55);
+  padding: 40px 25px;
+  border-radius: 20px;
+  width: 95%;
+  max-width: 650px;
+  text-align: center;
+}
+
+.titolo-coppia {
+  font-family: 'Great Vibes', cursive;
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.wedding-logo {
+  max-width: 150px;
+  margin: 20px 0;
+}
+
+/* --- FOTO IN CERCHIO --- */
+.circle-photos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.circle-photos img, .circle-photo img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #fff;
+  box-shadow: 0 0 20px rgba(0,0,0,0.25);
+  filter: sepia(30%) contrast(90%);
+}
+
+/* --- DETTAGLI EVENTO --- */
+.event-details {
+  background: url('image/fabiana1.jpeg') center/cover no-repeat;
+  background-size: cover;
+  padding: 60px 20px;
+  color: white;
+  text-align: center;
+  text-shadow: 0 0 8px black;
+}
+
+.circle-photo {
+  margin: 30px auto;
+}
+
+/* Pulsanti */
+button, .download-btn {
+  margin-top: 15px;
+  padding: 0.8rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: #b5651d;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:hover, .download-btn:hover { background: #8c4215; }
+
+/* --- RSVP --- */
+.rsvp {
+  background: url('image/legno.jpg') center/cover no-repeat;
+  background-size: cover;
+  padding: 80px 20px;
+  text-align: center;
+  color: white;
+  text-shadow: 0 0 8px black;
+}
+
+.rsvp label {
+  display: block;
+  margin: 15px 0;
+  text-align: left;
+}
+
+.rsvp input, .rsvp textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* --- GRAZIE --- */
+.section-thanks {
+  background: url('image/mani1.jpg') center/cover no-repeat;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.section-thanks .thank-logo {
+  width: 160px;
+  margin-bottom: 20px;
+}
+
+.section-thanks h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.download-btn {
+  text-decoration: none;
+  color: white;
+  display: inline-block;
+  text-align: center;
+}
+
+/* --- RESPONSIVO MOBILE --- */
+@media (max-width: 480px) {
+  .titolo-coppia { font-size: 36px; padding-top: 20px; }
+  .circle-photos img, .circle-photo img { width: 150px; height: 150px; }
+  .section-thanks h2 { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="overlay">
+    <h1 class="titolo-coppia">Stefano & Noemi</h1>
+    <img src="image/wedding.png" alt="Wedding Logo" class="wedding-logo">
+    <div class="circle-photos">
+      <img src="image/noi.jpg" alt="Noi">
+    </div>
+  </div>
+</section>
+
+<!-- DETTAGLI EVENTO -->
+<section class="event-details">
+  <div class="overlay">
+    <h2>Dettagli dell'evento</h2>
+    <p>La cerimonia si terrà il giorno: <strong>...</strong></p>
+    <p>Mentre l'evento si terrà alle ore: <strong>...</strong> presso <strong>...</strong></p>
+
+    <div class="circle-photo">
+      <img src="image/chiesa.jpg" alt="Chiesa">
+    </div>
+    <button onclick="openMap('https://www.google.com/maps')">Guarda la mappa</button>
+
+    <div class="circle-photo">
+      <img src="image/fabiana.jpeg" alt="Fabiana">
+    </div>
+    <p>Evento: Sabato, giorno, ora</p>
+    <button onclick="openMap('https://www.google.com/maps')">Guarda la mappa</button>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp">
+  <div class="overlay">
+    <h2>Conferma la tua partecipazione</h2>
+    <form id="rsvpForm">
+      <label>Nome e Cognome:
+        <input type="text" name="nome" required>
+      </label>
+      <label>Numero di persone:
+        <input type="number" name="persone" min="0" max="20" required>
+      </label>
+      <label>Bambini:
+        <input type="number" name="bambini" min="0" max="9">
+      </label>
+      <label>Allergie o note:
+        <textarea name="note" placeholder="Scrivi qui..."></textarea>
+      </label>
+      <div class="buttons">
+        <button type="button" onclick="sendEmail(true)">Sì, confermo</button>
+        <button type="button" onclick="sendEmail(false)">Non confermo</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- GRAZIE -->
+<section class="section-thanks">
+  <img src="image/thank.png" class="thank-logo" alt="Grazie">
+  <h2>Grazie di essere con noi in questo giorno così importante</h2>
+  <a href="lista_nozze.pdf" class="download-btn">Scarica la lista nozze</a>
+</section>
+
+<script>
+function openMap(url){
+  window.open(url, '_blank');
+}
+
+function sendEmail(confirm){
+  const form = document.getElementById('rsvpForm');
+  if(confirm){
+    const nome = form.nome.value;
+    const persone = form.persone.value;
+    const bambini = form.bambini.value;
+    const note = form.note.value;
+    const subject = encodeURIComponent("Conferma Partecipazione Stefano & Noemi");
+    const body = encodeURIComponent(`Nome: ${nome}\nNumero persone: ${persone}\nBambini: ${bambini}\nNote: ${note}`);
+    window.location.href = `mailto:tuomail@example.com?subject=${subject}&body=${body}`;
+  } else {
+    const subject = encodeURIComponent("Non posso partecipare");
+    const body = encodeURIComponent("Mi dispiace ma non potrò partecipare all'evento.");
+    window.location.href = `mailto:tuomail@example.com?subject=${subject}&body=${body}`;
+  }
+}
+</script>
+
+</body>
+</html>
